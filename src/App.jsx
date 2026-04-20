@@ -1,43 +1,23 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import MainLayout from "./components/layout/MainLayout";
-import Dashboard from "./pages/Dashboard";
-import Transactions from "./pages/Transactions";
+import React from 'react';
+import './index.css';
+import { AppProvider } from './context/AppContext';
+import Budgets from './components/Budgets/Budgets';
 
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<MainLayout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="transactions" element={<Transactions />} />
-          <Route
-            path="categories"
-            element={
-              <div className="p-8 text-center text-gray-500 italic">
-                Categories UI{" "}
-              </div>
-            }
-          />
-          <Route
-            path="reports"
-            element={
-              <div className="p-8 text-center text-gray-500 italic">
-                Reports UI{" "}
-              </div>
-            }
-          />
-          <Route
-            path="settings"
-            element={
-              <div className="p-8 text-center text-gray-500 italic">
-                Settings UI{" "}
-              </div>
-            }
-          />
-        </Route>
-      </Routes>
-    </Router>
+    <AppProvider>
+      <div className="main-content">
+        <header className="topbar">
+          <div className="topbar-title">
+            <h1>📊 Budget Categories</h1>
+            <p>Track your spending by category</p>
+          </div>
+        </header>
+        <main className="page-content">
+          <Budgets />
+        </main>
+      </div>
+    </AppProvider>
   );
 }
 

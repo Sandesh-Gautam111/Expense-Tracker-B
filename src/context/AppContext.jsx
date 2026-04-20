@@ -1,8 +1,7 @@
 
-import React, { createContext, useState, useCallback, useContext } from 'react';
+import React, { useState, useCallback } from 'react';
 import { v4 as uuidv4 } from 'uuid';
-
-const AppContext = createContext();
+import AppContext from './AppContextStore';
 
 
 const initialBudgets = [
@@ -67,13 +66,5 @@ export const AppProvider = ({ children }) => {
       {children}
     </AppContext.Provider>
   );
-};
-
-export const useApp = () => {
-  const context = useContext(AppContext);
-  if (!context) {
-    throw new Error('useApp must be used within AppProvider');
-  }
-  return context;
 };
 
